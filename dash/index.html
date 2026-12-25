@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17133e" />
+    <title data-text="parentTitle"></title>
+    <link rel="icon" href="/art/hat.webp" />
+    <link rel="stylesheet" href="/dash/style.css" />
+  </head>
+  <body hidden>
+    <header>
+      <div class="brand">
+        <img src="/art/hat.webp" alt="" /><span data-text="brand"></span> <em data-text="brandAccent"></em
+        ><sup data-text="trademark"></sup>
+      </div>
+      <a class="button" href="/" target="_blank" rel="noopener"
+        ><span data-text="openTracker"></span><i data-lucide="arrow-up-right"></i
+      ></a>
+    </header>
+    <main>
+      <h1 data-text="parentTitle"></h1>
+      <p data-text="intro"></p>
+      <div class="columns">
+        <section class="countdown">
+          <h2><i data-lucide="timer"></i><span data-text="countdown"></span></h2>
+          <div class="flight">
+            <img src="/art/sleigh.webp" alt="" />
+            <span id="mode"></span>
+            <strong id="clock" role="timer" dir="ltr"></strong>
+            <div id="flightInfo"></div>
+          </div>
+          <div class="presets">
+            <button class="pink" id="five">
+              <i data-lucide="rocket"></i><span data-text="launch5"></span>
+            </button>
+            <button class="aqua" id="thirty">
+              <i data-lucide="zap"></i><span data-text="launch30"></span>
+            </button>
+          </div>
+          <form id="custom" novalidate>
+            <h3 data-text="custom"></h3>
+            <div class="row">
+              <label
+                ><span data-text="minutes"></span
+                ><input id="minutes" type="number" inputmode="numeric" value="1" min="0" max="1440"
+              /></label>
+              <label
+                ><span data-text="seconds"></span
+                ><input id="seconds" type="number" inputmode="numeric" value="0" min="0" max="59"
+              /></label>
+              <button class="solid"><i data-lucide="play"></i><span data-text="start"></span></button>
+            </div>
+          </form>
+          <p data-text="timerHint"></p>
+        </section>
+        <div class="settings">
+          <section id="cities">
+            <h2><i data-lucide="map-pin"></i><span data-text="cityTitle"></span></h2>
+            <div class="destination">
+              <img src="/art/pin.webp" alt="" />
+              <div><strong id="place"></strong><small id="zone"></small></div>
+            </div>
+            <div class="search">
+              <i data-lucide="search"></i>
+              <input
+                id="city"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="results"
+                aria-expanded="false"
+                autocomplete="off"
+                data-label="citySearch"
+              />
+              <ul id="results" role="listbox" hidden></ul>
+            </div>
+            <p data-text="cityHint"></p>
+          </section>
+          <section>
+            <h2><i data-lucide="volume-2"></i><span data-text="sound"></span></h2>
+            <p data-text="audioHint"></p>
+            <div id="sounds"></div>
+          </section>
+        </div>
+      </div>
+      <section id="words">
+        <h2><i data-lucide="languages"></i><span data-text="languages"></span></h2>
+        <p data-text="editorHint"></p>
+        <div class="languages row">
+          <label
+            ><span data-text="activeLanguage"></span
+            ><select id="locale"></select
+          ></label>
+          <button id="newLanguage">
+            <i data-lucide="plus"></i><span data-text="addLanguage"></span>
+          </button>
+        </div>
+        <form hidden id="newLocale" class="row">
+          <label
+            ><span data-text="languageCode"></span><input id="code" maxlength="35" autocomplete="off"
+          /></label>
+          <button data-text="add"></button>
+        </form>
+        <p class="tokens">
+          <span data-text="placeholders"></span>: <code>{city}</code> <code>{country}</code>
+          <code>{arrival}</code> <code>{duration}</code> <code>{zone}</code>
+        </p>
+        <div id="editor"></div>
+        <div class="publish row">
+          <small id="dirty" hidden data-text="unsaved"></small>
+          <button data-text="reset" id="reset"></button>
+          <button class="pink" id="publish">
+            <i data-lucide="check"></i><span data-text="publish"></span>
+          </button>
+        </div>
+      </section>
+      <footer><a href="https://www.geonames.org/" data-text="geography"></a></footer>
+    </main>
+    <div id="offline" role="alert" hidden></div>
+    <div id="notice" role="status" hidden></div>
+    <script type="module" src="/dash/main.js"></script>
+  </body>
+</html>
